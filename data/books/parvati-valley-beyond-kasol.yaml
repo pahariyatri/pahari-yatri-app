@@ -18,8 +18,8 @@ bookType: primary
 published: true
 seoTitle: "Parvati Valley Beyond Kasol: Villages, Trails & Culture"
 metaDescription: >-
-  Parvati Valley beyond Kasol: Kalga, Pulga, Tosh, Malana, Kheerganga and the
-  villages most guides skip. Real research, local truth, and what to know
+  Parvati Valley beyond Kasol: Jari, Kalga, Pulga, Tulga, Tosh, Kheerganga and
+  the villages in between. Sourced research, local truth, and what to know
   before you go.
 cta: yatri-circle
 excerpt: >-
@@ -39,6 +39,9 @@ relatedChapters:
   - tosh-village-above-the-valley
   - kutla-quiet-trail-beyond-tosh
   - kheerganga-buni-buni-pass
+  - jari-where-the-valley-road-forks
+  - nakthan-village-on-the-kheerganga-trail
+  - rudranag-waterfall-and-shrine
   - grahan-protects-its-traditions
   - malana-myth-and-reality
   - chalal-first-step-away
@@ -56,6 +59,7 @@ editorialParts:
   - title: "Part I — Where the Valley Opens"
     chapters:
       - understanding-parvati-valley
+      - jari-where-the-valley-road-forks
       - kasol-weekend
       - manikaran-sahib-and-its-culture
       - chalal-first-step-away
@@ -70,6 +74,8 @@ editorialParts:
       - malana-myth-and-reality
   - title: "Part III — Walking the Upper Valley"
     chapters:
+      - nakthan-village-on-the-kheerganga-trail
+      - rudranag-waterfall-and-shrine
       - kheerganga-buni-buni-pass
       - bunbuni-pass-trail-beyond-kheerganga
       - waichin-valley-high-meadow
