@@ -60,7 +60,11 @@ export function getBlogPostingSchema(story: any, chapter: any, siteUrl: string) 
         "headline": story.title,
         "description": story.excerpt,
         "image": [schemaImage(story.image, siteUrl)],
-        "datePublished": new Date().toISOString(),
+        // Only a real date. Stories have no date field yet, so this is usually
+        // omitted; `new Date()` here stamped every story with the request time.
+        ...((story.date || story.publishedAt)
+            ? { "datePublished": new Date(story.date || story.publishedAt).toISOString() }
+            : {}),
         "author": {
             "@type": "Organization",
             "@id": `${siteUrl}/#organization`

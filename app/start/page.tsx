@@ -46,7 +46,7 @@ const POPULAR_CHAPTER_SLUGS = [
 // later bridges (a chapter, the Yatri Code) don't collide with this one.
 const PORTAL_CAMPAIGN = "start-page";
 const PORTAL_URL =
-    "https://app.pahariyatri.com/en" +
+    "https://app.pahariyatri.com/" +
     "?utm_source=pahariyatri-site" +
     "&utm_medium=bridge" +
     `&utm_campaign=${PORTAL_CAMPAIGN}` +

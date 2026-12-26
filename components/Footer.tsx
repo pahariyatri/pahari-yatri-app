@@ -4,6 +4,8 @@ import Link from "./common/Link";
 import Image from './common/Image';
 import siteMetadata from "@/data/siteMetadata";
 import dynamic from 'next/dynamic';
+import WhatsAppLink from './WhatsAppLink';
+import { IDENTITY_SHORT, WHATSAPP_DISPLAY } from '@/lib/identity';
 
 // Lazy load SocialLinks since it's below the fold
 const SocialLinks = dynamic(() => import("./common/SocialLinks"), {
@@ -35,8 +37,29 @@ const columns = [
     ],
   },
   {
-    label: "The Movement",
+    // Search Console shows the whole Parvati cluster as "Discovered –
+    // currently not indexed" with no referring page. The footer is on every
+    // indexed page, so one link here gives each of these an internal path.
+    label: "Parvati Valley",
     links: [
+      { href: "/books/parvati-valley-beyond-kasol", title: "Parvati, Beyond Kasol" },
+      { href: "/chapters/understanding-parvati-valley", title: "Understanding Parvati" },
+      { href: "/chapters/kasol-weekend", title: "Kasol" },
+      { href: "/chapters/manikaran-sahib-and-its-culture", title: "Manikaran" },
+      { href: "/chapters/barshaini-valley-roadhead", title: "Barshaini" },
+      { href: "/chapters/kalga-slow-mountain-life", title: "Kalga" },
+      { href: "/chapters/pulga-forests-and-silence", title: "Pulga" },
+      { href: "/chapters/tosh-village-above-the-valley", title: "Tosh" },
+      { href: "/chapters/tulga-the-forgotten-neighbour", title: "Tulga" },
+      { href: "/chapters/kheerganga-buni-buni-pass", title: "Kheer Ganga" },
+      { href: "/chapters/malana-myth-and-reality", title: "Malana" },
+    ],
+  },
+  {
+    label: "Work With Us",
+    links: [
+      { href: "/for-travel-agents", title: "For Travel Agents" },
+      { href: "/list-your-stay", title: "List Your Stay" },
       { href: "/about", title: "About" },
       { href: "/community", title: "Community" },
       { href: "/contribute", title: "Contribute a Story" },
@@ -74,8 +97,7 @@ export default function Footer() {
               </div>
             </Link>
             <p className="text-base sm:text-lg font-brandSerif italic text-muted-foreground/80 leading-relaxed max-w-sm">
-              A digital Himalayan library and community. Learn the mountains
-              before you walk them.
+              {IDENTITY_SHORT}
             </p>
             <div className="pt-2 space-y-4">
               <SocialLinks
@@ -87,6 +109,12 @@ export default function Footer() {
                 className="opacity-70 hover:opacity-100 transition-all"
                 iconSize="sm"
               />
+              <WhatsAppLink
+                source="footer"
+                className="block text-sm font-semibold text-foreground hover:text-primary transition-colors"
+              >
+                WhatsApp {WHATSAPP_DISPLAY}
+              </WhatsAppLink>
               <a
                 href={`mailto:${siteMetadata.email}`}
                 className="block text-sm text-muted-foreground hover:text-primary transition-colors"
@@ -97,7 +125,7 @@ export default function Footer() {
           </div>
 
           {/* Site map */}
-          <nav className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-10 sm:gap-12" aria-label="Footer Site Map">
+          <nav className="md:col-span-7 grid grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-12" aria-label="Footer Site Map">
             {columns.map((col) => (
               <div key={col.label} className="space-y-5">
                 {/* h3 (not h4): the last heading before the footer in DOM

@@ -1,16 +1,16 @@
 # Pahari Yatri — detailed reference for AI agents and crawlers
 
-Pahari Yatri is a digital Himalayan library and community, based in Himachal Pradesh, India, covering the wider Indian Himalayas. It is not a travel agency and does not sell trips first — see `/llms.txt` for the brand summary and FAQ; this file describes the site's content model for agents that need it.
+Pahari Yatri connects travellers and travel agents with local stays, cabs and guides in the mountains, coordinated on WhatsApp, and publishes a free library of researched place guides. It starts in Himachal Pradesh, India. See `/llms.txt` for the summary, coverage and FAQ; this file describes the site's content model for agents that need it.
 
 ## Content model
 
 **Books → Chapters → Stories is the primary, current structure.**
 
-- **Books** — a collection of chapters, organised by season or theme. Published: Lost Trails, Parvati Valley (Beyond Kasol), Winter. In progress, not yet published: Summer, Monsoon.
+- **Books**: a collection of chapters, organised by season or theme. Published: Lost Trails, Parvati Valley (Beyond Kasol), Winter. In progress, not yet published: Summer, Monsoon.
   URL pattern: `/books/[book-slug]`
-- **Chapters** — the core content unit. Each chapter covers one real place: what it is, why it matters, local history and culture, practical information (distance, altitude, best time, how to reach), responsible-travel guidance specific to that place, and FAQs. Chapters carry real cited sources where the underlying facts allow it, and mark cultural/devta claims as local belief rather than settled fact unless a named local source confirms them.
+- **Chapters**: the core content unit. Each chapter covers one real place: what it is, why it matters, local history and culture, practical information (distance, altitude, best time, how to reach), responsible-travel guidance specific to that place, and FAQs. Chapters carry real cited sources where the underlying facts allow it, and mark cultural/devta claims as local belief rather than settled fact unless a named local source confirms them.
   URL pattern: `/chapters/[chapter-slug]`
-- **Stories** — shorter, first-person-voiced pieces tied to a chapter. Some are editorial composites representing something commonly described rather than one transcribed interview; where that's the case, the story says so in its own text. A story without that disclosure should be treated as an unverified claim about its narrator, not confirmed as a real named individual.
+- **Stories**: shorter, first-person-voiced pieces tied to a chapter. Some are editorial composites representing something commonly described rather than one transcribed interview; where that's the case, the story says so in its own text. A story without that disclosure should be treated as an unverified claim about its narrator, not confirmed as a real named individual.
   URL pattern: `/stories/[story-slug]`
 
 **Regions → Destinations → Places is a secondary, lighter-weight system** covering additional Himachal geography (districts and specific points of interest) that hasn't received the same editorial depth as the Books/Chapters/Stories system above. Where a place is covered in both systems, the Chapters version is the more complete and more carefully sourced one.
@@ -24,11 +24,12 @@ URL patterns: `/[region]`, `/[region]/travel-guide/[destination]`, `/[region]/pl
 
 ## Structured data
 
-Chapter pages carry `TouristTrip`, `FAQPage` and `BreadcrumbList` JSON-LD. Book pages carry `CollectionPage` and `BreadcrumbList`. The site's `Organization` entity is declared once (`@id` ending `/#organization`) and referenced, not repeated, from chapter and book pages. Some catalogue-style pages under `/[region]/places/` and `/[region]/travel-guide/` mark their main content block with `data-rag-chunk="true"` as a hint for retrieval-oriented agents; this attribute is not yet present site-wide.
+Chapter pages carry `TouristTrip`, `FAQPage` and `BreadcrumbList` JSON-LD. `/for-travel-agents` carries `Service` + `FAQPage`. Book pages carry `CollectionPage` and `BreadcrumbList`. The site's `Organization` entity is declared once (`@id` ending `/#organization`) and referenced, not repeated, from chapter and book pages. Some catalogue-style pages under `/[region]/places/` and `/[region]/travel-guide/` mark their main content block with `data-rag-chunk="true"` as a hint for retrieval-oriented agents; this attribute is not yet present site-wide.
 
 ## Contact
 
 - Website: https://pahariyatri.com
+- WhatsApp: +91 62808 88188 (https://wa.me/916280888188)
 - Email: info@pahariyatri.com
 - Instagram: https://www.instagram.com/pahariyatri/
 - LinkedIn: https://www.linkedin.com/company/pahari-yatri

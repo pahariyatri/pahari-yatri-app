@@ -68,7 +68,7 @@ export default function FinalCTA() {
           {...reveal(0.2)}
           className="text-3xl sm:text-5xl md:text-6xl font-medium font-brandSerif mb-10 leading-[1.12] tracking-tight [text-shadow:0_2px_28px_rgba(0,0,0,0.65)]"
         >
-          The Himalayas are not asking
+          The Himalayas are not asking{" "}
           <span className="block text-white/70">to be visited.</span>
         </motion.h2>
 

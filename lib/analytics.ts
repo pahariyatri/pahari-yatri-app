@@ -87,6 +87,12 @@ export interface EventParams {
         destination: string;
         campaign?: string;
     };
+    /**
+     * Opened a 1:1 WhatsApp chat with the business number (not the channel).
+     * `source` is the placement id, e.g. "footer", "for-travel-agents",
+     * "chapter-kalga-slow-mountain-life". This is the main lead metric.
+     */
+    whatsapp_contact_click: { source: string; path?: string };
     /** Clicked any other link leaving the site. */
     outbound_click: { url: string; domain: string };
 }

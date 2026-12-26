@@ -8,10 +8,10 @@ import { MetadataRoute } from 'next'
 // browsers. That link was removed; this is the only one now.
 export default function manifest(): MetadataRoute.Manifest {
     return {
-        name: 'Pahari Yatri — Learn the Himalayas Before You Walk Them',
+        name: 'Pahari Yatri',
         short_name: 'Pahari Yatri',
         description:
-            'A digital Himalayan library and community. Trail journals, temple stories, folklore, and responsible travel across Himachal and the wider Himalayas.',
+            'Pahari Yatri connects travellers and travel agents with local stays, cabs and guides in the mountains, coordinated on WhatsApp.',
         start_url: '/',
         display: 'standalone',
         // Matches the site's actual dark default (siteMetadata.theme) and the

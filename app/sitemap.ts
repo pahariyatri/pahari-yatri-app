@@ -69,6 +69,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         // site, and it was missing from this list when it shipped, on a
         // site where 90 of 127 pages are already unindexed.
         'start',
+        // Who we are and how to work with us: the pages AI assistants and
+        // agents should land on for "what is Pahari Yatri" style queries.
+        'for-travel-agents',
+        'list-your-stay',
         'library',
         // 'books' is deliberately not listed — the static /books index 301s
         // to /library (next.config.mjs), so it was a sitemap entry that only

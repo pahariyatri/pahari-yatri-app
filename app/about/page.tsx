@@ -3,7 +3,7 @@ import AboutClient from "./client-page";
 // SEO Metadata Generation
 export async function generateMetadata() {
   const title = 'About Pahari Yatri — Yatri, Not Tourist';
-  const description = 'Pahari Yatri is a digital Himalayan library and community for people who want to understand the mountains before they travel — not a trekking company. Read our story and the Yatri Code for responsible travel across Himachal and the Indian Himalayas.';
+  const description = 'Pahari Yatri connects travellers and travel agents with local stays, cabs and guides in the mountains, coordinated on WhatsApp. Read our story, how we work with local people, and the Yatri Code.';
   const url = `https://pahariyatri.com/about`;
   const image = `https://pahariyatri.com/api/og?title=About+Pahari+Yatri&sub=Not+Tourism.+A+Movement.`;
 
