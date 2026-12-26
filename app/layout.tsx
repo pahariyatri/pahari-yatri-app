@@ -1,6 +1,16 @@
 import "./globals.css";
 import { Space_Grotesk, Inter, Playfair_Display } from "next/font/google";
 import Header from "@/components/Header";
+import {
+  IDENTITY_SHORT,
+  IDENTITY_LONG,
+  IDENTITY_NOT,
+  CURRENT_AREAS,
+  SAME_AS,
+  WHATSAPP_E164,
+  EMAIL,
+  whatsappLink,
+} from "@/lib/identity";
 import siteMetadata from "@/data/siteMetadata";
 import { ThemeProviders } from "./theme-providers";
 import Footer from "@/components/Footer";
@@ -41,10 +51,8 @@ async function getMetadata() {
 
   const title =
     seo?.title ??
-    "Pahari Yatri — Learn the Himalayas Before You Walk Them";
-  const description =
-    seo?.description ??
-    "Pahari Yatri is a digital Himalayan library and community for people who want to understand the mountains before they travel. Read trail journals, temple stories, folklore, and responsible travel guides from Himachal and the wider Himalayas.";
+    "Pahari Yatri: Local Stays, Cabs and Guides in the Mountains";
+  const description = seo?.description ?? IDENTITY_SHORT;
   const keywords =
     seo?.keywords ??
     "Pahari Yatri, Himalayan travel guide, responsible travel Himalayas, Himachal travel stories, Himalayan culture, Himalayan temples, Himalayan folklore, spiritual travel Himalayas, seasonal Himalayan trails, slow travel Himalayas, local voices Himachal, Himalayan village stories, travel like a local Himalayas, Pahari culture";
@@ -84,7 +92,7 @@ async function getMetadata() {
           url: `${siteUrl}/api/og`,
           width: 1200,
           height: 630,
-          alt: "Pahari Yatri — a digital Himalayan library and responsible travel community",
+          alt: IDENTITY_SHORT,
         },
       ],
       locale: settings?.locale || "en_US",
@@ -135,18 +143,10 @@ export default async function RootLayout({
     url: siteUrl,
     name: seo?.title || "Pahari Yatri",
     description:
-      seo?.description ||
-      "Pahari Yatri is a digital Himalayan library and community for responsible travellers, not a trip-selling travel agency.",
-    publisher: {
-      "@type": "Organization",
-      name: siteMetadata.title,
-      logo: {
-        "@type": "ImageObject",
-        url: `${siteMetadata.siteUrl}/static/images/logo.png`,
-        width: 600,
-        height: 60,
-      },
-    },
+      seo?.description || IDENTITY_SHORT,
+    // Reference the single Organization node instead of declaring a second,
+    // id-less Organization here (two org nodes confuse entity resolution).
+    publisher: { "@id": `${siteUrl}/#organization` },
     image: {
       "@type": "ImageObject",
       url: `${siteMetadata.siteUrl}/api/og`,
@@ -181,29 +181,35 @@ export default async function RootLayout({
       width: 600,
       height: 60,
     },
-    description:
-      "A digital Himalayan library and community for people who want to experience the mountains with respect, awareness, culture, and inner purpose.",
-    sameAs: [
-      "https://facebook.com/fb.pahariyatri",
-      "https://instagram.com/pahariyatri",
-      "https://twitter.com/pahariyatri",
-      "https://www.youtube.com/@pahariyatri",
-      siteMetadata.linkedin,
+    description: IDENTITY_LONG,
+    disambiguatingDescription: IDENTITY_NOT,
+    slogan: "Yatri, not tourist.",
+    // Where we coordinate today. Add a place in lib/identity.ts, not here.
+    areaServed: CURRENT_AREAS.map((a) => ({
+      "@type": "Place",
+      name: `${a.name}, ${a.region}`,
+    })),
+    sameAs: SAME_AS,
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        telephone: WHATSAPP_E164,
+        url: whatsappLink("schema"),
+        email: EMAIL,
+        availableLanguage: ["en", "hi"],
+      },
     ],
-    contactPoint: {
-      "@type": "ContactPoint",
-      email: "info@pahariyatri.com",
-      contactType: "Customer Support",
-      areaServed: "IN",
-      availableLanguage: ["en", "hi"],
-    },
     knowsAbout: [
+      "Parvati Valley",
+      "Kasol",
+      "Tosh",
+      "Kalga",
+      "Pulga",
+      "Kasauli",
+      "Shimla",
       "Himachal Pradesh",
-      "Uttarakhand",
-      "Kinnaur",
-      "Spiti Valley",
-      "Lahaul",
-      "Tirthan Valley",
+      "Homestays in the Himalayas",
       "Responsible Himalayan travel",
       "Himalayan temples and folklore",
     ],

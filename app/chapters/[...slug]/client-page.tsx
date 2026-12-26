@@ -7,6 +7,7 @@ import SectionContainer from "@/components/common/SectionContainer";
 import { Button } from "@/components/ui/button";
 import Link from "@/components/common/Link";
 import PageTurnLink from "@/components/common/PageTurnLink";
+import WhatIsPahariYatri from "@/components/WhatIsPahariYatri";
 import {
   Accordion,
   AccordionContent,
@@ -341,6 +342,12 @@ export default function JourneyPageClient({ journey, slug }: any) {
             </SectionContainer>
           </section>
         )}
+
+        {/* Who we are + WhatsApp: same identity sentence on every chapter so
+            search engines and AI assistants can tie the guide to the service. */}
+        <SectionContainer className="py-12">
+          <WhatIsPahariYatri source={`chapter-${slug}`} compact />
+        </SectionContainer>
 
         {/* FAQ */}
         {faqs.length > 0 && (

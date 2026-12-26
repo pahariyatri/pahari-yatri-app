@@ -1,3 +1,4 @@
+import WhatIsPahariYatri from "@/components/WhatIsPahariYatri";
 import HeroBanner from "@/components/HeroBanner";
 
 import keystaticConfig from "@/keystatic.config";
@@ -83,6 +84,11 @@ export default async function Home() {
           </h1>
         </div>
       </div> */}
+      {/* Answer-first identity block right under the hero: the plain
+          sentence search engines and AI assistants should quote. */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <WhatIsPahariYatri source="home" />
+      </section>
       <BookCardLayout />
       <LegendsAndCulture />
 

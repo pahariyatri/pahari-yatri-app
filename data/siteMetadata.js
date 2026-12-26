@@ -1,9 +1,10 @@
 /** @type {import("pliny/config").PlinyConfig } */
 const siteMetadata = {
-   title: 'Pahari Yatri — Learn the Himalayas Before You Walk Them',
+   title: 'Pahari Yatri: Local Stays, Cabs and Guides in the Mountains',
     author: 'Pahari Yatri',
     headerTitle: 'Pahari Yatri',
-    description: 'A digital Himalayan library and community. Trail journals, temple stories, folklore, seasonal editions, and the art of responsible travel across Himachal and the wider Himalayas.',
+    description: 'Pahari Yatri connects travellers and travel agents with local stays, cabs and guides in the mountains, coordinated on WhatsApp. Free researched place guides.',
+    whatsapp: 'https://wa.me/916280888188',
     // Keep in sync with data/seo/index.yaml (the Keystatic-editable source of
     // truth) and the fallback string in app/layout.tsx. "hidden places in
     // Himachal" was removed from all three - banned brand language.

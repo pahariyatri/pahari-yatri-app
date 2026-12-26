@@ -5,6 +5,7 @@ import SectionContainer from "@/components/common/SectionContainer";
 import PageIntro from "@/components/common/PageIntro";
 import Link from "@/components/common/Link";
 import { ArrowRight } from "lucide-react";
+import WhatIsPahariYatri from "@/components/WhatIsPahariYatri";
 
 export default function AboutClient() {
     return (
@@ -15,8 +16,12 @@ export default function AboutClient() {
             <PageIntro
                 kicker="The Origin"
                 title="Why Pahari Yatri exists and what we are building."
-                subtitle="We are Yatris, not tourists. Seekers of the sacred, wanderers of the high passes — building a digital Himalayan library and a slow, intentional community, not a trekking company."
+                subtitle="Yatri, not tourist. We connect travellers and travel agents with local people who host, drive and guide in the mountains, and we write free, honest guides to the places they live in."
             />
+
+            <SectionContainer className="pt-0 pb-12">
+                <WhatIsPahariYatri source="about" />
+            </SectionContainer>
 
             {/* The Story */}
             <SectionContainer className="pt-2 sm:pt-4 pb-24 sm:pb-32">
