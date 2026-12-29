@@ -35,7 +35,7 @@ const AUDIENCES: { title: string; body: string; href?: string; cta?: string }[] 
   },
   {
     title: 'Travel agents',
-    body: 'Verified local ground partners in Parvati Valley and Kasauli for your guests, coordinated on WhatsApp.',
+    body: 'Local ground partners in Parvati Valley and Kasauli for your guests, coordinated on WhatsApp.',
     href: '/for-travel-agents',
     cta: 'For travel agents',
   },
