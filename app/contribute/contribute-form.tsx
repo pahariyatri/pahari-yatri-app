@@ -7,8 +7,14 @@ import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { Feather, Check } from 'lucide-react';
+import WhatsAppLink from '@/components/WhatsAppLink';
+import { track } from '@/lib/analytics';
+import { whatsappLink } from '@/lib/identity';
 
-type State = 'idle' | 'loading' | 'success' | 'error';
+type State = 'idle' | 'sent' | 'copy';
+
+/** Longest wa.me URL we rely on. Hindi text grows about 9x when URL-encoded. */
+const MAX_LINK_LENGTH = 6000;
 
 export default function ContributeForm() {
   const [state, setState] = useState<State>('idle');
@@ -21,48 +27,97 @@ export default function ContributeForm() {
     content: '',
   });
 
+  const [copied, setCopied] = useState(false);
+  const copyStory = async () => {
+    try {
+      await navigator.clipboard.writeText(form.content);
+      setCopied(true);
+    } catch {
+      // Clipboard blocked: the story stays selectable in the box above.
+    }
+  };
+
   const set =
     (field: keyof typeof form) =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
       setForm((prev) => ({ ...prev, [field]: e.target.value }));
 
-  const canSubmit = form.title && form.authorName && form.content && state !== 'loading';
+  const canSubmit = form.title && form.authorName && form.content;
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const intro = [
+    'Hi Pahari Yatri, I would like to contribute a story.',
+    '',
+    `Title: ${form.title}`,
+    `Name: ${form.authorName}`,
+    form.authorEmail && `Email: ${form.authorEmail}`,
+    form.chapter && `Place / trail: ${form.chapter}`,
+    form.excerpt && `Intro: ${form.excerpt}`,
+  ]
+    .filter((line) => line !== '')
+    .join('\n');
+  const fullMessage = `${intro}\n\n${form.content}`;
+  // A long story does not fit in a link, so it is copied and pasted instead.
+  const fitsInLink = whatsappLink('contribute', fullMessage).length <= MAX_LINK_LENGTH;
+  const message = fitsInLink ? fullMessage : `${intro}\n\nMy story:\n`;
+
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!canSubmit) return;
-    setState('loading');
-    try {
-      const res = await fetch('/api/discord', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'story', ...form }),
-      });
-      if (!res.ok) throw new Error('failed');
-      setState('success');
-    } catch {
-      setState('error');
+    if (!fitsInLink) {
+      setState('copy');
+      return;
     }
+    track('whatsapp_contact_click', { source: 'contribute', path: '/contribute' });
+    window.open(whatsappLink('contribute', message), '_blank', 'noopener,noreferrer');
+    setState('sent');
   };
 
-  if (state === 'success') {
+  if (state !== 'idle') {
     return (
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-2xl border border-primary/30 bg-primary/5 p-10 text-center max-w-xl mx-auto"
+        className="rounded-2xl border border-primary/30 bg-primary/5 p-6 sm:p-10 text-center max-w-xl mx-auto"
       >
         <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-primary/15 text-primary">
           <Check className="h-6 w-6" />
         </div>
         <h2 className="text-2xl font-brandSerif font-medium mb-3">
-          Thank you for your story.
+          One last step: send it on WhatsApp.
         </h2>
         <p className="text-muted-foreground leading-relaxed">
-          We read every contribution with care. If it finds its place in the
-          library, we&apos;ll be in touch. Your words may become a chapter others
-          learn from.
+          {state === 'copy'
+            ? 'Your story is too long to fill in for you. Copy it, open WhatsApp, and paste it after the message.'
+            : 'Your story is ready in the chat. Press send there and it reaches us. If WhatsApp did not open, use the button below.'}
         </p>
+        {state === 'copy' && (
+          <Textarea
+            readOnly
+            aria-label="Your story"
+            className="mt-6 min-h-[140px] rounded-2xl border-border text-left"
+            value={form.content}
+            onFocus={(e) => e.currentTarget.select()}
+          />
+        )}
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
+          {state === 'copy' && (
+            <Button type="button" variant="outline" size="lg" className="rounded-full" onClick={copyStory}>
+              {copied ? 'Copied' : 'Copy story'}
+            </Button>
+          )}
+          <Button asChild size="lg" className="rounded-full">
+            <WhatsAppLink source="contribute" message={message}>
+              Open WhatsApp
+            </WhatsAppLink>
+          </Button>
+        </div>
+        <button
+          type="button"
+          onClick={() => { setState('idle'); setCopied(false); }}
+          className="mt-5 text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
+        >
+          Edit my story
+        </button>
       </motion.div>
     );
   }
@@ -147,19 +202,13 @@ export default function ContributeForm() {
         />
       </div>
 
-      {state === 'error' && (
-        <p className="text-sm text-red-500">
-          Something interrupted the send. Please try again in a moment.
-        </p>
-      )}
-
       <Button
         type="submit"
         size="lg"
         disabled={!canSubmit}
         className={cn('w-full rounded-full py-6 text-base', !canSubmit && 'opacity-50')}
       >
-        {state === 'loading' ? 'Sending your story…' : 'Offer your story'}
+        Send your story on WhatsApp
       </Button>
       <p className="text-center text-xs text-muted-foreground/60">
         We read every contribution personally. No account, no noise.

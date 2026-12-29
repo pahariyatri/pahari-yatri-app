@@ -37,19 +37,14 @@ export interface EventParams {
         book?: string;
         region?: string;
     };
-    /** Clicked through to the WhatsApp channel. */
-    whatsapp_join_click: { location: ClickLocation; url?: string };
-    /** Clicked through to the Discord circle. */
-    discord_join_click: { location: ClickLocation; url?: string };
     /** Clicked any CTA that leads into the Yatri Circle application. */
     join_yatri_circle_click: { location: ClickLocation; label?: string };
     /** Opened the application and answered the first question. */
     apply_start: { location?: ClickLocation };
-    /** Application submitted successfully. Mapped to Meta `Lead`. */
+    /** Application completed and handed off to WhatsApp. Mapped to Meta `Lead`. */
     apply_submit: {
         intent?: string;
         preferred_region?: string;
-        join_path?: string;
     };
     /** Landed from a Reel / social post carrying UTM parameters. */
     reel_source_visit: {

@@ -5,9 +5,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
-import type { FormData } from '../conversation';
-import { MessageSquare, Volume2, BookOpen } from 'lucide-react';
-import { track } from '@/lib/analytics';
+import { applicationMessage, type FormData } from '../conversation';
+import { MessageSquare, BookOpen } from 'lucide-react';
+import WhatsAppLink from '@/components/WhatsAppLink';
 
 type Props = {
   formData: FormData;
@@ -55,9 +55,6 @@ export default function ThankYouStep({ formData }: Props) {
     transition: { duration: 0.1 }
   };
 
-  const whatsappChannelUrl = "https://whatsapp.com/channel/0029VbBQ3PLElagxCgWywv1S";
-  const discordUrl = "https://discord.gg/uxyqQjjesU";
-  
   return (
     <motion.div 
       className="space-y-8 text-center relative overflow-hidden px-4 max-w-xl mx-auto"
@@ -147,13 +144,13 @@ export default function ThankYouStep({ formData }: Props) {
         <motion.h2 
           className="text-2xl sm:text-3xl font-brandSerif font-semibold mb-3 text-primary tracking-wide"
         >
-          Your Yatri profile has been created.
+          One last step: press send in WhatsApp.
         </motion.h2>
         
         <motion.p 
           className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-md mx-auto"
         >
-          Welcome to the circle. We’ll send you stories, local notes, and future journey updates based on what you selected.
+          Your answers are ready in the chat. Once you send them, we’ll reply to you there. If WhatsApp did not open, use the button below.
         </motion.p>
       </motion.div>
 
@@ -167,53 +164,20 @@ export default function ThankYouStep({ formData }: Props) {
       >
         <div className="space-y-4">
           
-          {/* Action 1: WhatsApp Channel */}
-          <Button 
+          {/* Action 1: direct WhatsApp chat */}
+          <Button
             asChild
             variant="premium"
             size="lg"
             className="w-full h-13 rounded-xl text-sm font-semibold gap-3 justify-center shadow-lg"
           >
-            <a
-              href={whatsappChannelUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                track('whatsapp_join_click', {
-                  location: 'thank_you',
-                  url: whatsappChannelUrl,
-                })
-              }
-            >
-              <Volume2 className="h-4.5 w-4.5 shrink-0" />
-              Join WhatsApp Channel
-            </a>
+            <WhatsAppLink source="apply-thank-you" message={applicationMessage(formData)}>
+              <MessageSquare className="h-4.5 w-4.5 shrink-0" />
+              Open WhatsApp
+            </WhatsAppLink>
           </Button>
 
-          {/* Action 2: Discord Server */}
-          <Button 
-            asChild
-            variant="outline"
-            size="lg"
-            className="w-full h-13 rounded-xl text-sm font-semibold gap-3 border-primary/20 hover:bg-primary/5 hover:border-primary/40 justify-center"
-          >
-            <a
-              href={discordUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                track('discord_join_click', {
-                  location: 'thank_you',
-                  url: discordUrl,
-                })
-              }
-            >
-              <MessageSquare className="h-4.5 w-4.5 shrink-0 text-primary" />
-              Enter Discord Circle
-            </a>
-          </Button>
-
-          {/* Action 3: Book of Journeys */}
+          {/* Action 2: Book of Journeys */}
           <Button 
             asChild
             variant="ghost"

@@ -5,34 +5,28 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { ArrowLeft, ArrowRight, Mountain, Check } from 'lucide-react';
 import {
-  TURNS, STEP_GROUPS, getStepIndex,
+  TURNS, STEP_GROUPS, getStepIndex, applicationMessage,
   type FormData,
 } from './conversation';
 import ThankYouStep from './steps/ThankYouStep';
 import { track, trackOnce } from '@/lib/analytics';
+import { whatsappLink } from '@/lib/identity';
 
 export type { FormData };
 
 const EMPTY: FormData = {
   intent:          '',
   preferredRegion: '',
-  joinPath:        '',
   fullName:        '',
   phone:           '',
   email:           '',
 };
 
-interface Props {
-  onSubmit: (data: FormData) => Promise<void>;
-}
-
-export default function ApplicationForm({ onSubmit }: Props) {
+export default function ApplicationForm() {
   const [data, setData]           = useState<FormData>(EMPTY);
   const [idx, setIdx]             = useState(0);
   const [value, setValue]         = useState('');
   const [error, setError]         = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState(false);
   const [done, setDone]           = useState(false);
   const [intro, setIntro]         = useState(true);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -82,27 +76,17 @@ export default function ApplicationForm({ onSubmit }: Props) {
     if (idx === 0) return;
     setIdx(i => i - 1);
     setError(null);
-    setSubmitError(false);
   };
 
-  const finalSubmit = async () => {
-    setSubmitting(true);
-    setSubmitError(false);
-    try {
-      await onSubmit(data);
-      // Only after the submission actually succeeded — this is what GTM maps
-      // to the Meta `Lead` event, so a failed attempt must not count.
-      track('apply_submit', {
-        intent:           data.intent || undefined,
-        preferred_region: data.preferredRegion || undefined,
-        join_path:        data.joinPath || undefined,
-      });
-      setDone(true);
-    } catch {
-      setSubmitError(true);
-    } finally {
-      setSubmitting(false);
-    }
+  // Runs alongside the link opening WhatsApp. The user still has to press send
+  // there, so this means "handed off", not "delivered".
+  const handleSend = () => {
+    track('apply_submit', {
+      intent:           data.intent || undefined,
+      preferred_region: data.preferredRegion || undefined,
+    });
+    // Let the browser follow the link before this screen is replaced.
+    setTimeout(() => setDone(true), 0);
   };
 
   /* ── Intro splash ──────────────────────────────────────────────────────── */
@@ -171,7 +155,6 @@ export default function ApplicationForm({ onSubmit }: Props) {
             {[
               ['Intent',   data.intent?.replace(/-/g, ' ')],
               ['Region',   data.preferredRegion?.replace(/-/g, ' ')],
-              ['Channel',  data.joinPath],
               ['Name',     data.fullName],
               ['WhatsApp', data.phone],
               ['Email',    data.email],
@@ -183,12 +166,6 @@ export default function ApplicationForm({ onSubmit }: Props) {
             ) : null)}
           </div>
 
-          {submitError && (
-            <p className="text-xs text-destructive bg-destructive/10 border border-destructive/20 rounded-xl px-4 py-3">
-              Something went wrong. Please try again.
-            </p>
-          )}
-
           <div className="flex items-center justify-between pt-2">
             <button
               onClick={back}
@@ -196,18 +173,19 @@ export default function ApplicationForm({ onSubmit }: Props) {
             >
               <ArrowLeft className="h-4 w-4" /> Back
             </button>
-            <button
-              onClick={finalSubmit}
-              disabled={submitting}
+            <a
+              href={whatsappLink('apply', applicationMessage(data))}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={handleSend}
               className={cn(
                 'flex items-center gap-2 px-8 h-12 rounded-full text-sm font-semibold transition-all',
                 'bg-primary text-primary-foreground hover:opacity-90 active:scale-[0.98]',
-                submitting && 'opacity-60 cursor-not-allowed',
               )}
             >
-              {submitting ? 'Entering…' : 'Enter the Yatri Circle'}
-              {!submitting && <ArrowRight className="h-4 w-4" />}
-            </button>
+              Send on WhatsApp
+              <ArrowRight className="h-4 w-4" />
+            </a>
           </div>
         </div>
       </div>
