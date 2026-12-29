@@ -1,12 +1,11 @@
 /**
  * Lean schema — only what's needed to understand the user and route them.
- * Intent → Region → Channel → Identity (name, phone, email)
+ * Intent → Region → Identity (name, phone, email), then sent to us on WhatsApp
  */
 
 export type FormData = {
   intent:          string;
   preferredRegion: string;
-  joinPath:        string;
   fullName:        string;
   phone:           string;
   email:           string;
@@ -66,24 +65,6 @@ export const REGIONS: Choice[] = [
   },
 ];
 
-export const JOIN_PATHS: Choice[] = [
-  {
-    value: 'whatsapp',
-    label: 'WhatsApp',
-    description: 'Chapter drops, trail alerts, and Yatri updates.',
-  },
-  {
-    value: 'discord',
-    label: 'Discord',
-    description: 'Deeper discussions, stories, and research threads.',
-  },
-  {
-    value: 'email',
-    label: 'Email',
-    description: 'Occasional letters from the trails.',
-  },
-];
-
 // ─── Validation ─────────────────────────────────────────────────────────────
 
 export const validate = {
@@ -135,14 +116,7 @@ export const TURNS: Turn[] = [
     question: 'Which part of the Himalayas calls you most?',
     choices:  REGIONS,
   },
-  // 3 — Channel
-  {
-    field:    'joinPath',
-    kind:     'choice',
-    question: 'Where would you like to stay connected?',
-    choices:  JOIN_PATHS,
-  },
-  // 4 — Name
+  // 3 — Name
   {
     field:       'fullName',
     kind:        'text',
@@ -150,7 +124,7 @@ export const TURNS: Turn[] = [
     placeholder: 'Your full name',
     validate:    validate.name,
   },
-  // 5 — WhatsApp
+  // 4 — WhatsApp
   {
     field:       'phone',
     kind:        'tel',
@@ -158,7 +132,7 @@ export const TURNS: Turn[] = [
     placeholder: '+91 98765 43210',
     validate:    validate.phone,
   },
-  // 6 — Email
+  // 5 — Email
   {
     field:       'email',
     kind:        'email',
@@ -173,8 +147,7 @@ export const TURNS: Turn[] = [
 export const STEP_GROUPS = [
   { label: 'Intent',   turns: [0] },
   { label: 'Region',   turns: [1] },
-  { label: 'Connect',  turns: [2] },
-  { label: 'Details',  turns: [3, 4, 5] },
+  { label: 'Details',  turns: [2, 3, 4] },
 ];
 
 export function getStepIndex(turnIndex: number): number {
@@ -184,22 +157,18 @@ export function getStepIndex(turnIndex: number): number {
   return STEP_GROUPS.length - 1;
 }
 
-export function getLeadTags(data: FormData): string[] {
-  const tags: string[] = [];
+const labelOf = (choices: Choice[], value: string) =>
+  choices.find((c) => c.value === value)?.label ?? value;
 
-  if (data.intent === 'stories')   tags.push('Story Reader');
-  if (data.intent === 'journeys')  tags.push('Future Yatri');
-  if (data.intent === 'creator')   tags.push('Creator / Collaborator');
-  if (data.intent === 'curious')   tags.push('Curious Observer');
-
-  if (data.preferredRegion === 'himachal')       tags.push('Himachal Interest');
-  if (data.preferredRegion === 'uttarakhand')    tags.push('Uttarakhand Interest');
-  if (data.preferredRegion === 'kashmir-ladakh') tags.push('Kashmir / Ladakh Interest');
-  if (data.preferredRegion === 'undecided')      tags.push('Region Undecided');
-
-  if (data.joinPath === 'whatsapp') tags.push('WhatsApp Lead');
-  if (data.joinPath === 'discord')  tags.push('Discord Lead');
-  if (data.joinPath === 'email')    tags.push('Email Lead');
-
-  return Array.from(new Set(tags));
+/** The answers as a readable WhatsApp message, prefilled for the user to send. */
+export function applicationMessage(data: FormData): string {
+  return [
+    'Hi Pahari Yatri, I would like to join the Yatri Circle.',
+    '',
+    `Name: ${data.fullName}`,
+    `Interest: ${labelOf(INTENTS, data.intent)}`,
+    `Region: ${labelOf(REGIONS, data.preferredRegion)}`,
+    `WhatsApp: ${data.phone}`,
+    `Email: ${data.email}`,
+  ].join('\n');
 }
