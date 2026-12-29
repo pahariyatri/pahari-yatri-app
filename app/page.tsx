@@ -86,9 +86,10 @@ export default async function Home() {
       </div> */}
       {/* Answer-first identity block right under the hero: the plain
           sentence search engines and AI assistants should quote. */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        <WhatIsPahariYatri source="home" />
-      </section>
+      <div className="relative bg-background">
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/5 via-background to-background" />
+        <WhatIsPahariYatri source="home" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28" />
+      </div>
       <BookCardLayout />
       <LegendsAndCulture />
 
