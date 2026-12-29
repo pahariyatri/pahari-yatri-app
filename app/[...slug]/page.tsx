@@ -44,14 +44,22 @@ const reader = createReader(process.cwd(), keystaticConfig);
  *  whichever chapter they belong to, since a story has no district of its
  *  own. */
 async function getDistrictLinks(districtSlug: string, regionSlug: string) {
-    const [allChapters, allPlaces, allStories] = await Promise.all([
+    const [allChapters, allPlaces, allStories, allDestinations] = await Promise.all([
         reader.collections.chapters.all(),
         reader.collections.places.all(),
         reader.collections.stories.all(),
+        reader.collections.destinations.all(),
+    ]);
+
+    // A district also covers the towns inside it that have their own guide
+    // (Kullu district includes Manali).
+    const hubs = new Set([
+        districtSlug,
+        ...allDestinations.filter((d) => d.entry.parentDistrict === districtSlug).map((d) => d.slug),
     ]);
 
     const chapters = allChapters
-        .filter((c) => c.entry.district === districtSlug)
+        .filter((c) => hubs.has(c.entry.district as string))
         .map((c) => ({
             slug: c.slug,
             title: c.entry.title as string,
@@ -408,7 +416,13 @@ export default async function Page({ params }: any) {
 
             const { chapters: districtChapters, places: districtPlaces, stories: districtStories } = await getDistrictLinks(itemSlug, regionSlug);
 
-            const jsonLd = getDestinationSchema({ ...dest, slug: itemSlug }, { ...region, slug: regionSlug }, siteUrl);
+            const parentDistrict = dest.parentDistrict
+                ? await reader.collections.destinations.read(dest.parentDistrict)
+                : null;
+            const districtHub = parentDistrict
+                ? { slug: dest.parentDistrict as string, title: parentDistrict.title as string }
+                : null;
+            const jsonLd = getDestinationSchema({ ...dest, slug: itemSlug }, { ...region, slug: regionSlug }, siteUrl, districtHub);
             return (
                 <main className="min-h-screen">
                     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -417,7 +431,7 @@ export default async function Page({ params }: any) {
                         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background via-background/40 to-transparent" />
                         <SectionContainer className="relative pb-16">
                             <div className="mb-10">
-                                <Breadcrumbs items={[...breadcrumbItems, { label: dest.title, href: `/${regionSlug}/travel-guide/${itemSlug}` }]} />
+                                <Breadcrumbs items={[...breadcrumbItems, ...(districtHub ? [{ label: districtHub.title, href: `/${regionSlug}/travel-guide/${districtHub.slug}` }] : []), { label: dest.title, href: `/${regionSlug}/travel-guide/${itemSlug}` }]} />
                             </div>
                             <h1 className="text-[clamp(3rem,9vw,6.5rem)] font-brandSerif mb-6 tracking-tighter leading-[0.9] max-w-4xl">
                                 {dest.title}

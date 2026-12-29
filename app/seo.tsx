@@ -36,7 +36,7 @@ export async function genPageMetadata({ title, description, image, ...rest }: Pa
             url: './',
             siteName: SITE_NAME,
             images: [image || fallbackImage],
-            locale: settings?.locale,
+            locale: (settings?.locale || 'en_US').replace('-', '_'),
             type: 'website',
         },
         twitter: {

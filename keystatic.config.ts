@@ -46,6 +46,12 @@ export default config({
           collection: "regions",
           validation: { isRequired: true },
         }),
+        parentDistrict: fields.relationship({
+          label: "Parent District",
+          collection: "destinations",
+          description:
+            "Only for a town that has its own guide (e.g. Manali sits in Kullu district). Leave blank for districts.",
+        }),
         description: fields.text({ label: "Short Description", multiline: true }),
         content: fields.mdx({
           label: "Guide Content",

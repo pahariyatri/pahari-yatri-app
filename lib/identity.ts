@@ -13,24 +13,101 @@ export const BRAND = 'Pahari Yatri'
 export const IDENTITY_SHORT =
   'Pahari Yatri connects travellers and travel agents with local stays, cabs and guides in the mountains, coordinated on WhatsApp.'
 
-/** Places we actively coordinate today. Order = priority. */
-export const CURRENT_AREAS = [
+/** A place in an area; `href` only where a chapter is published. */
+type AreaPlace = { name: string; href?: string }
+
+type Area = {
+  name: string
+  detail: string
+  district: string
+  state: string
+  country: string
+  places: AreaPlace[]
+}
+
+/**
+ * Areas we actively coordinate today. Order = priority. Schema, page copy and
+ * the home page place links all read from here, so entering a new district,
+ * state or country is one new entry. Add an area only once we have a real
+ * local partner or published chapters there.
+ */
+export const CURRENT_AREAS: Area[] = [
   {
     name: 'Parvati Valley',
     detail: 'Kasol, Chalal, Tosh, Kalga, Pulga, Tulga, Grahan and Barshaini',
-    region: 'Kullu district, Himachal Pradesh, India',
+    district: 'Kullu',
+    state: 'Himachal Pradesh',
+    country: 'India',
+    places: [
+      { name: 'Kasol', href: '/chapters/kasol-weekend' },
+      { name: 'Chalal', href: '/chapters/chalal-first-step-away' },
+      { name: 'Tosh', href: '/chapters/tosh-village-above-the-valley' },
+      { name: 'Kalga', href: '/chapters/kalga-slow-mountain-life' },
+      { name: 'Pulga', href: '/chapters/pulga-forests-and-silence' },
+      { name: 'Tulga', href: '/chapters/tulga-the-forgotten-neighbour' },
+      { name: 'Grahan', href: '/chapters/grahan-protects-its-traditions' },
+      { name: 'Barshaini', href: '/chapters/barshaini-valley-roadhead' },
+    ],
   },
-  { name: 'Kasauli', detail: 'Kasauli and nearby hill villages', region: 'Solan district, Himachal Pradesh, India' },
-  { name: 'Solan', detail: 'Solan town and surroundings', region: 'Himachal Pradesh, India' },
-  { name: 'Shimla', detail: 'Shimla and nearby villages', region: 'Himachal Pradesh, India' },
-] as const
+  {
+    name: 'Kasauli',
+    detail: 'Kasauli and nearby hill villages',
+    district: 'Solan',
+    state: 'Himachal Pradesh',
+    country: 'India',
+    places: [{ name: 'Kasauli' }],
+  },
+  {
+    name: 'Solan',
+    detail: 'Solan town and surroundings',
+    district: 'Solan',
+    state: 'Himachal Pradesh',
+    country: 'India',
+    places: [{ name: 'Solan' }],
+  },
+  {
+    name: 'Shimla',
+    detail: 'Shimla and nearby villages',
+    district: 'Shimla',
+    state: 'Himachal Pradesh',
+    country: 'India',
+    places: [{ name: 'Shimla' }],
+  },
+]
 
 export const CURRENT_AREAS_TEXT = CURRENT_AREAS.map((a) => a.name).join(', ')
+
+const unique = (values: string[]) => [...new Set(values)]
+
+/** "Himachal Pradesh, India"; grows by itself as areas are added. */
+export const CURRENT_STATES_TEXT = unique(CURRENT_AREAS.map((a) => `${a.state}, ${a.country}`)).join('; ')
+
+/** Topics for the Organization schema: areas, their places, then states. */
+export const AREA_TOPICS = unique([
+  ...CURRENT_AREAS.map((a) => a.name),
+  ...CURRENT_AREAS.flatMap((a) => a.places.map((p) => p.name)),
+  ...CURRENT_AREAS.map((a) => a.state),
+])
+
+/** schema.org areaServed: area inside district inside state inside country. */
+export const AREA_SERVED_SCHEMA = CURRENT_AREAS.map((a) => ({
+  '@type': 'Place',
+  name: a.name,
+  containedInPlace: {
+    '@type': 'AdministrativeArea',
+    name: `${a.district} district`,
+    containedInPlace: {
+      '@type': 'State',
+      name: a.state,
+      containedInPlace: { '@type': 'Country', name: a.country },
+    },
+  },
+}))
 
 /** Longer identity for About blocks, schema description and llms.txt. */
 export const IDENTITY_LONG =
   `${IDENTITY_SHORT} We work with owner-run homestays, local drivers and village guides, ` +
-  `and we publish a free library of researched place guides. We are starting in Himachal Pradesh, India ` +
+  `and we publish a free library of researched place guides. We are starting in ${CURRENT_STATES_TEXT} ` +
   `(${CURRENT_AREAS_TEXT}) and add new places as we build local partnerships there.`
 
 /** What we do not do. Keeps AI answers from guessing. */

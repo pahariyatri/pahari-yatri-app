@@ -10,46 +10,48 @@ function schemaImage(img: string | null | undefined, siteUrl: string): string {
     return `${siteUrl}${resolveImage(img)}`;
 }
 
-const LOCATION_MAPPING: Record<string, { sameAs: string; geo: { latitude: number; longitude: number } }> = {
+// `sameAs` must be the exact Wikidata entity: a wrong ID tells search engines
+// the page is about something else. Add one only after opening it and checking.
+const LOCATION_MAPPING: Record<string, { sameAs?: string; geo: { latitude: number; longitude: number } }> = {
     "Himachal Pradesh": {
         sameAs: "https://www.wikidata.org/wiki/Q1177",
         geo: { latitude: 31.1048, longitude: 77.1734 }
     },
     /* Bilaspur District */
-    "Bilaspur": { sameAs: "https://www.wikidata.org/wiki/Q860538", geo: { latitude: 31.3267, longitude: 76.7567 } },
-    "Naina Devi": { sameAs: "https://www.wikidata.org/wiki/Q2551469", geo: { latitude: 31.3031, longitude: 76.5414 } },
+    "Bilaspur": { geo: { latitude: 31.3267, longitude: 76.7567 } },
+    "Naina Devi": { geo: { latitude: 31.3031, longitude: 76.5414 } },
     /* Chamba District */
-    "Chamba": { sameAs: "https://www.wikidata.org/wiki/Q861214", geo: { latitude: 32.5534, longitude: 76.1258 } },
-    "Dalhousie": { sameAs: "https://www.wikidata.org/wiki/Q1158045", geo: { latitude: 32.5387, longitude: 75.9793 } },
-    "Khajjiar": { sameAs: "https://www.wikidata.org/wiki/Q2117521", geo: { latitude: 32.5416, longitude: 76.0594 } },
+    "Chamba": { geo: { latitude: 32.5534, longitude: 76.1258 } },
+    "Dalhousie": { geo: { latitude: 32.5387, longitude: 75.9793 } },
+    "Khajjiar": { geo: { latitude: 32.5416, longitude: 76.0594 } },
     /* Kangra District */
-    "Dharamshala": { sameAs: "https://www.wikidata.org/wiki/Q242487", geo: { latitude: 32.2190, longitude: 76.3234 } },
-    "McLeod Ganj": { sameAs: "https://www.wikidata.org/wiki/Q1645607", geo: { latitude: 32.2426, longitude: 76.3213 } },
-    "Kangra": { sameAs: "https://www.wikidata.org/wiki/Q1025557", geo: { latitude: 32.0998, longitude: 76.2691 } },
-    "Bir Billing": { sameAs: "https://www.wikidata.org/wiki/Q4915494", geo: { latitude: 32.0435, longitude: 76.7233 } },
+    "Dharamshala": { geo: { latitude: 32.2190, longitude: 76.3234 } },
+    "McLeod Ganj": { geo: { latitude: 32.2426, longitude: 76.3213 } },
+    "Kangra": { geo: { latitude: 32.0998, longitude: 76.2691 } },
+    "Bir Billing": { geo: { latitude: 32.0435, longitude: 76.7233 } },
     /* Mandi District */
-    "Mandi": { sameAs: "https://www.wikidata.org/wiki/Q1024479", geo: { latitude: 31.7082, longitude: 76.9320 } },
-    "Rewalsar": { sameAs: "https://www.wikidata.org/wiki/Q2146964", geo: { latitude: 31.6334, longitude: 76.8333 } },
+    "Mandi": { geo: { latitude: 31.7082, longitude: 76.9320 } },
+    "Rewalsar": { geo: { latitude: 31.6334, longitude: 76.8333 } },
     /* Shimla District */
-    "Shimla": { sameAs: "https://www.wikidata.org/wiki/Q83786", geo: { latitude: 31.1048, longitude: 77.1734 } },
-    "Kufri": { sameAs: "https://www.wikidata.org/wiki/Q2425028", geo: { latitude: 31.0980, longitude: 77.2660 } },
+    "Shimla": { geo: { latitude: 31.1048, longitude: 77.1734 } },
+    "Kufri": { geo: { latitude: 31.0980, longitude: 77.2660 } },
     /* Solan District */
-    "Solan": { sameAs: "https://www.wikidata.org/wiki/Q2249764", geo: { latitude: 30.9080, longitude: 77.0980 } },
-    "Kasauli": { sameAs: "https://www.wikidata.org/wiki/Q2117188", geo: { latitude: 30.9013, longitude: 76.9649 } },
+    "Solan": { geo: { latitude: 30.9080, longitude: 77.0980 } },
+    "Kasauli": { geo: { latitude: 30.9013, longitude: 76.9649 } },
     /* Una District */
-    "Una": { sameAs: "https://www.wikidata.org/wiki/Q2241513", geo: { latitude: 31.4685, longitude: 76.2708 } },
+    "Una": { geo: { latitude: 31.4685, longitude: 76.2708 } },
     /* Sirmour District */
-    "Nahan": { sameAs: "https://www.wikidata.org/wiki/Q1936302", geo: { latitude: 30.5599, longitude: 77.2952 } },
-    "Paonta Sahib": { sameAs: "https://www.wikidata.org/wiki/Q2551478", geo: { latitude: 30.4398, longitude: 77.6201 } },
+    "Nahan": { geo: { latitude: 30.5599, longitude: 77.2952 } },
+    "Paonta Sahib": { geo: { latitude: 30.4398, longitude: 77.6201 } },
     /* Kinnaur & Spiti */
-    "Keylong": { sameAs: "https://www.wikidata.org/wiki/Q1024345", geo: { latitude: 32.5719, longitude: 77.0315 } },
-    "Kaza": { sameAs: "https://www.wikidata.org/wiki/Q1425121", geo: { latitude: 32.2195, longitude: 78.0706 } },
+    "Keylong": { geo: { latitude: 32.5719, longitude: 77.0315 } },
+    "Kaza": { geo: { latitude: 32.2195, longitude: 78.0706 } },
     /* Spiritual & Trekking Hubs */
-    "Chintpurni": { sameAs: "https://www.wikidata.org/wiki/Q2551475", geo: { latitude: 31.8105, longitude: 76.1518 } },
-    "Manikaran": { sameAs: "https://www.wikidata.org/wiki/Q2117180", geo: { latitude: 32.0286, longitude: 77.3486 } },
-    "Triund": { sameAs: "https://www.wikidata.org/wiki/Q16254044", geo: { latitude: 32.2472, longitude: 76.3533 } },
-    "Narkanda": { sameAs: "https://www.wikidata.org/wiki/Q2403673", geo: { latitude: 31.2599, longitude: 77.4599 } },
-    "Barog": { sameAs: "https://www.wikidata.org/wiki/Q4862086", geo: { latitude: 30.8931, longitude: 77.0811 } },
+    "Chintpurni": { geo: { latitude: 31.8105, longitude: 76.1518 } },
+    "Manikaran": { geo: { latitude: 32.0286, longitude: 77.3486 } },
+    "Triund": { geo: { latitude: 32.2472, longitude: 76.3533 } },
+    "Narkanda": { geo: { latitude: 31.2599, longitude: 77.4599 } },
+    "Barog": { geo: { latitude: 30.8931, longitude: 77.0811 } },
 };
 
 export function getBlogPostingSchema(story: any, chapter: any, siteUrl: string) {
@@ -85,19 +87,34 @@ export function getBlogPostingSchema(story: any, chapter: any, siteUrl: string) 
     };
 }
 
-export function getDestinationSchema(destination: any, region: any, siteUrl: string) {
-    const locInfo = LOCATION_MAPPING[destination.title] || LOCATION_MAPPING[region.title];
+export function getDestinationSchema(
+    destination: any,
+    region: any,
+    siteUrl: string,
+    /** Set when this is a town inside a district that has its own guide. */
+    parentDistrict: { slug: string; title: string } | null = null,
+) {
+    // No fallback to the region: that told search engines a district *is* the state.
+    const locInfo = LOCATION_MAPPING[destination.title];
+    const regionPlace = {
+        "@type": "Place",
+        "name": region.title,
+        "@id": `${siteUrl}/${region.slug}#region`
+    };
     return {
         "@context": "https://schema.org",
         "@type": "TouristDestination",
         "@id": `${siteUrl}/${region.slug}/travel-guide/${destination.slug}#guide`,
         "name": destination.title,
         "description": destination.description,
-        "containedInPlace": {
-            "@type": "Place",
-            "name": region.title,
-            "@id": `${siteUrl}/${region.slug}#region`
-        },
+        "containedInPlace": parentDistrict
+            ? {
+                "@type": "Place",
+                "name": parentDistrict.title,
+                "@id": `${siteUrl}/${region.slug}/travel-guide/${parentDistrict.slug}#guide`,
+                "containedInPlace": regionPlace
+            }
+            : regionPlace,
         "image": schemaImage(destination.image, siteUrl),
         "url": `${siteUrl}/${region.slug}/travel-guide/${destination.slug}`,
         "sameAs": locInfo?.sameAs,
@@ -144,7 +161,7 @@ export function getRegionSchema(region: any, siteUrl: string) {
         "description": region.description,
         "image": schemaImage(region.heroImage, siteUrl),
         "url": `${siteUrl}/${region.slug}`,
-        "sameAs": locInfo?.sameAs || `https://www.wikidata.org/wiki/Search?search=${encodeURIComponent(region.title)}`,
+        "sameAs": locInfo?.sameAs,
         "brand": {
             "@id": `${siteUrl}/#organization`
         }

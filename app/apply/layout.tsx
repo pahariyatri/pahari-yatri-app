@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 // It is the Yatri Circle join flow, not a trek application. The previous
 // title/description described a trip nobody applies for on this page.
 export const metadata: Metadata = {
-  title: "Join the Yatri Circle — Pahari Yatri",
+  title: "Join the Yatri Circle",
   description:
     "The Yatri Circle is Pahari Yatri's community for people drawn to Himalayan stories, mindful travel, or contributing what they know. Tell us what brings you, and how to stay connected.",
   alternates: { canonical: "/apply" },
