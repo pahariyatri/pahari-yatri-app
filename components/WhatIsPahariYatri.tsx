@@ -1,6 +1,6 @@
 import Link from '@/components/common/Link'
 import WhatsAppLink from '@/components/WhatsAppLink'
-import { CURRENT_AREAS, IDENTITY_NOT, IDENTITY_SHORT } from '@/lib/identity'
+import { CURRENT_AREAS, CURRENT_STATES_TEXT, IDENTITY_NOT, IDENTITY_SHORT } from '@/lib/identity'
 
 /**
  * Plain-text "what is Pahari Yatri" answer block. Server-rendered so search
@@ -12,21 +12,6 @@ import { CURRENT_AREAS, IDENTITY_NOT, IDENTITY_SHORT } from '@/lib/identity'
  * variant links each place we work in to its researched chapter: internal
  * links that tie the brand to the place names people actually search.
  */
-
-/** Places we coordinate; href only where a chapter is published. */
-const PLACE_GUIDES: { name: string; href?: string }[] = [
-  { name: 'Kasol', href: '/chapters/kasol-weekend' },
-  { name: 'Chalal', href: '/chapters/chalal-first-step-away' },
-  { name: 'Tosh', href: '/chapters/tosh-village-above-the-valley' },
-  { name: 'Kalga', href: '/chapters/kalga-slow-mountain-life' },
-  { name: 'Pulga', href: '/chapters/pulga-forests-and-silence' },
-  { name: 'Tulga', href: '/chapters/tulga-the-forgotten-neighbour' },
-  { name: 'Grahan', href: '/chapters/grahan-protects-its-traditions' },
-  { name: 'Barshaini', href: '/chapters/barshaini-valley-roadhead' },
-  { name: 'Kasauli' },
-  { name: 'Solan' },
-  { name: 'Shimla' },
-]
 
 const AUDIENCES: { title: string; body: string; href?: string; cta?: string }[] = [
   {
@@ -115,7 +100,7 @@ export default function WhatIsPahariYatri({
       <div className="mt-10 text-center">
         <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-muted-foreground">Where we work today</h3>
         <ul className="mt-4 flex flex-wrap justify-center gap-2" aria-label="Places we coordinate">
-          {PLACE_GUIDES.map((p) => (
+          {CURRENT_AREAS.flatMap((a) => a.places).map((p) => (
             <li key={p.name}>
               {p.href ? (
                 <Link
@@ -133,7 +118,7 @@ export default function WhatIsPahariYatri({
           ))}
         </ul>
         <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground">
-          {CURRENT_AREAS[0].name} ({CURRENT_AREAS[0].region.split(',')[0]}) and the {CURRENT_AREAS.slice(1).map((a) => a.name).join(', ')} hills, Himachal Pradesh, India
+          {CURRENT_AREAS.map((a) => a.name).join(', ')} in {CURRENT_STATES_TEXT}
         </p>
       </div>
 

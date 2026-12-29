@@ -5,7 +5,8 @@ import {
   IDENTITY_SHORT,
   IDENTITY_LONG,
   IDENTITY_NOT,
-  CURRENT_AREAS,
+  AREA_SERVED_SCHEMA,
+  AREA_TOPICS,
   SAME_AS,
   WHATSAPP_E164,
   EMAIL,
@@ -95,7 +96,7 @@ async function getMetadata() {
           alt: IDENTITY_SHORT,
         },
       ],
-      locale: settings?.locale || "en_US",
+      locale: (settings?.locale || "en_US").replace("-", "_"),
       type: "website",
     },
     robots:
@@ -185,10 +186,7 @@ export default async function RootLayout({
     disambiguatingDescription: IDENTITY_NOT,
     slogan: "Yatri, not tourist.",
     // Where we coordinate today. Add a place in lib/identity.ts, not here.
-    areaServed: CURRENT_AREAS.map((a) => ({
-      "@type": "Place",
-      name: `${a.name}, ${a.region}`,
-    })),
+    areaServed: AREA_SERVED_SCHEMA,
     sameAs: SAME_AS,
     contactPoint: [
       {
@@ -201,14 +199,7 @@ export default async function RootLayout({
       },
     ],
     knowsAbout: [
-      "Parvati Valley",
-      "Kasol",
-      "Tosh",
-      "Kalga",
-      "Pulga",
-      "Kasauli",
-      "Shimla",
-      "Himachal Pradesh",
+      ...AREA_TOPICS,
       "Homestays in the Himalayas",
       "Responsible Himalayan travel",
       "Himalayan temples and folklore",

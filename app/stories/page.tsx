@@ -14,7 +14,7 @@ const reader = createReader(process.cwd(), keystaticConfig);
 // are written in a composite narrator voice, and their authorship
 // classification is still a founder decision. Describe what the page holds.
 export const metadata: Metadata = {
-  title: 'Himalayan Stories from the Trails of Himachal',
+  title: 'Himalayan Stories: Villages, Temples and Trails',
   description:
     'First-person Himalayan stories tied to the places in our books: village memories, temple bells and quiet moments from Parashar, Kheerganga, Churdhar, Buran Ghati, Kasol and more.',
   alternates: { canonical: '/stories' },

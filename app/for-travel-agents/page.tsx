@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import InfoPage, { breadcrumbSchema, faqSchema, type InfoFaq, type InfoSection } from '@/components/partner/InfoPage'
-import { CURRENT_AREAS } from '@/lib/identity'
+import { AREA_SERVED_SCHEMA, CURRENT_AREAS, CURRENT_STATES_TEXT } from '@/lib/identity'
 import siteMetadata from '@/data/siteMetadata'
 
 const PATH = '/for-travel-agents'
@@ -59,7 +59,7 @@ const sections: InfoSection[] = [
 const faqs: InfoFaq[] = [
   {
     question: 'Which places do you cover?',
-    answer: `Today: ${CURRENT_AREAS.map((a) => a.name).join(', ')} in Himachal Pradesh. We add new places only after we have local partners there.`,
+    answer: `Today: ${CURRENT_AREAS.map((a) => a.name).join(', ')} in ${CURRENT_STATES_TEXT}. We add new places only after we have local partners there.`,
   },
   {
     question: 'How fast do you reply?',
@@ -96,7 +96,7 @@ export default function ForTravelAgentsPage() {
     name: 'Local ground coordination for travel agents',
     serviceType: 'Local stays, cabs and guides coordination',
     provider: { '@id': `${siteUrl}/#organization` },
-    areaServed: CURRENT_AREAS.map((a) => ({ '@type': 'Place', name: `${a.name}, ${a.region}` })),
+    areaServed: AREA_SERVED_SCHEMA,
     audience: { '@type': 'BusinessAudience', audienceType: 'Travel agents and tour planners' },
     url: `${siteUrl}${PATH}`,
     description: answer,
